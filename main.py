@@ -17,11 +17,15 @@ WORD_CAP = 15
 CHAR_CAP = 100
 
 
+BEATS = (MINUTE, DEMAND, COUNT, PORTRAIT)
+
+
 def excuse_line() -> str:
-    built = f"{MINUTE}. {DEMAND}. {COUNT}. {PORTRAIT}."
+    built = ". ".join(BEATS) + "."
     assert built.startswith(MINUTE + ".")
     assert built.endswith(PORTRAIT + ".")
     assert "her dumplings" in built
+    assert built.count(". ") == len(BEATS) - 1
     return built
 
 
